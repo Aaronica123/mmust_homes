@@ -8,6 +8,7 @@ import { useRef } from "react";
 import im1 from "./im1.png";
 export default function Register(){
     const[file,setfile]=useState(null);
+    const[keys,setkeys]=useState({})
     const fileInputRef = useRef(null)
     const [prj,setprj]=useState([])
     const [percent,setp]=useState({im1:0,im2:0,im3:0})
@@ -106,6 +107,7 @@ navigator.geolocation.getCurrentPosition((val)=>{setcoordinates({lat:val.coords.
         }
         console.log(file)
         const data=await axios_client.post('/api/upload_house',f);
+        setkeys(data.data.keys)
         for(var x1=0;x1<data.data.path.length;x1++){
             await uploadWithProgress(data.data.path[x1],file[x1],setp,x1).then(()=>{
                 if(x1==0){
@@ -175,6 +177,25 @@ const create=async()=>{
         services:services
     })
     console.log(data.data)
+    if(data.status==200){
+        const da=await axios_client.post('/api/keys_upload',{
+            house_name:item.name,
+            keys:keys
+            
+        })
+        if(da.status==200){
+            alert("House was created successfully");
+            setkeys({})
+            setitem({name:"",type:"",available:""})
+            setservices({accessibility:false,wifi:false,security:false,discount:false})
+            setlocation({city:"",town:""})
+            setcoordinates({lat:"",long:""})
+        }else{
+            console.log(da)
+            alert("an error occured")
+        }
+        
+    }
 }
     return(
         <>
