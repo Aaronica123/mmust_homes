@@ -55,7 +55,7 @@ export default function NavBar({children}){
             <LogOut></LogOut>
         </div>
         </div>
-        <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",padding:"5px"}}>
+        <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column"}}>
             <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"row",padding:"15px",
                 background:"#FFFFFF",justifyContent:"center",alignItems:"center"}}>
                 <div style={{width:"100%",height:"100%",display:"flex",gap:"5px",alignItems:"center"}}>

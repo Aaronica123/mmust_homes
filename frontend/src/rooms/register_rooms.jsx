@@ -180,13 +180,15 @@ const create=async()=>{
         <>
         <div style={{width:"100%",display:"flex",flexDirection:"column",height:"100%",background:"#F7F5F0"}}>
         
-    <form style={{width:"100%",borderRadius:"10px",height:"100%",padding:"15px",marginTop:"5px",background:"#F7F5F0"}}>
-       <div
+        <div
   style={{
+    padding:"15px",
+    marginBottom:"-10px",
     width: "100%",
     height: "fit-content",
     display: "flex",
     flexDirection: "column",
+    border:"none",
 
     // --- header background image design (the only change) ---
     backgroundColor: "#F8F3EE",
@@ -259,6 +261,8 @@ const create=async()=>{
             </div>
                
             </div>
+    <form style={{width:"100%",borderRadius:"10px",height:"100%",padding:"15px",marginTop:"5px",background:"#F7F5F0"}}>
+       
        {track.current==1?
        <div style={{marginTop:"10px",width:"100%",display:'flex',flexDirection:"column",height:"fit-content",gap:"5px"}}>
         <div style={{padding:"5px",background:"#EAE4DA",width:"fit-content",borderRadius:"10px",border:"1px solid #D8D0C5"}}><MoveLeft color="#434749" onClick={()=>check_track(1)}></MoveLeft>
