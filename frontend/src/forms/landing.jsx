@@ -184,7 +184,7 @@ console.log(listings[0].image)
   </Carousel>
 </div>
 
-<div style={{width:"100%",height:"fit-content",gap:"15px",display:'flex',flexDirection:"column",marginTop:"10px",background:"#ce4213",padding:"10px",borderRadius:"10px"}}>
+<div style={{width:"100%",height:"fit-content",gap:"15px",display:'flex',flexDirection:"column",marginTop:"10px",background:"#A23210",padding:"10px",borderRadius:"10px"}}>
   <div
   style={{width:"100%",height:"fit-content",display:'flex',flexDirection:"column",gap:"5px"}}
   >
@@ -195,7 +195,7 @@ console.log(listings[0].image)
   </div>
   
    <button style={{width:"200px",padding:"2px", background:"#FFFFFF",borderRadius:"8px"}} onClick={()=>nav("/login")}>
-    <Text weight={"medium"} size={"5"} style={{gap:"10px",color:"#99462a",fontFamily: 'Plus Jakarta Sans',display:"flex",flexDirection:"row",alignItems:"center",justifyContent:"center"}}>
+    <Text weight={"medium"} size={"5"} style={{gap:"10px",color:"#A23210",fontFamily: 'Plus Jakarta Sans',display:"flex",flexDirection:"row",alignItems:"center",justifyContent:"center"}}>
     Login <ArrowRight></ArrowRight>
     </Text>
   
