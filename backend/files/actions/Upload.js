@@ -26,6 +26,7 @@ export default async function UploadImage(req,res){
             console.log("bucket already exists");
         }
      var tr=0;
+     const arr={}
       const v=async()=>{
         const date=new Date().toLocaleTimeString('en-Us',{second:"2-digit",minute:"numeric",hourCycle:"h24",hour:"numeric"})
         console.log(date)
@@ -33,7 +34,7 @@ export default async function UploadImage(req,res){
         const pass=`${data.user_metadata.user_id}/${date}/${pin}`
         console.log(pass)
         const path = await min_client.presignedPutObject('mmustimages', pass, 3600)
-        
+        arr[pass]=pass;
         url.push(path);
     }
     for(var x=0;x<count;x++){   
@@ -41,7 +42,7 @@ export default async function UploadImage(req,res){
         console.log(x)
     
 }
-return res.status(200).json({message:"paths proivded",path:url})
+return res.status(200).json({message:"paths proivded",path:url,keys:arr})
     }
     catch(error){
         console.log(error);
