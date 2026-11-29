@@ -2,10 +2,10 @@ import { useState } from "react"
 import axios_client from "../axios/axios";
 import {Card, Checkbox, CheckboxCards,Separator,TextField} from "@radix-ui/themes"
 import profile from "../forms/images/profile.png"
-import { Bed, Eye, EyeClosed, House, IdCard, ImageUp, Lock, Mail, MoveLeft, User } from "lucide-react";
+import { Bed, Eye, EyeClosed, Home, House, IdCard, ImageUp, Lock, Mail, MapPin, MoveLeft, Plane, User } from "lucide-react";
 import { Avatar,Text } from "@radix-ui/themes";
 import { useRef } from "react";
-
+import im1 from "./im1.png";
 export default function Register(){
     const[file,setfile]=useState(null);
     const fileInputRef = useRef(null)
@@ -181,7 +181,27 @@ const create=async()=>{
         <div style={{width:"100%",display:"flex",flexDirection:"column",height:"100%",background:"#F7F5F0"}}>
         
     <form style={{width:"100%",borderRadius:"10px",height:"100%",padding:"15px",marginTop:"5px",background:"#F7F5F0"}}>
-       <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
+       <div
+  style={{
+    width: "100%",
+    height: "fit-content",
+    display: "flex",
+    flexDirection: "column",
+
+    // --- header background image design (the only change) ---
+    backgroundColor: "#F8F3EE",
+    backgroundImage: `
+      linear-gradient(to right, #F8F3EE 30%, rgba(248,243,238,0) 90%),
+      linear-gradient(to top,   #F8F3EE 0%,  rgba(248,243,238,0) 55%),
+      linear-gradient(rgba(248,243,238,0.35), rgba(248,243,238,0.35)),
+      url(${im1})
+    `,
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: "right top",
+    backgroundSize: "100% 100%, 100% 100%, 100% 100%, 70% auto",
+  }}
+>
+       
             <Text size={"7"} weight={"regular"} style={{fontFamily:"Plus Jakarta Sans",color:"#2B3437"}}>
                         Welcome back
                     </Text>
@@ -193,19 +213,44 @@ const create=async()=>{
                        Application Tracker
             </Text>        
             <div style={{display:"flex",flexDirection:"row",width:"100%",height:"fit-content",alignItems:"center"}}>
-            <div style={{borderRadius:9999,padding:"15px",background:"#2B3437",width:"fit-content"}}>  
-            <Text size={"3"} weight={"regular"} style={{fontFamily:"Plus Jakarta Sans",color:"#FFFFFF",}}>
+            <div style={{
+    borderRadius: "50%",         
+    background: "#2B3437",
+    width: "200px", 
+    height:"50px",           
+    display: "flex",             
+    justifyContent: "center",    
+    alignItems: "center",        
+  }}>  
+            <Text size={"4"} weight={"regular"} style={{fontFamily:"Plus Jakarta Sans",color:"#FFFFFF",}}>
                         1
                     </Text>
                     </div>  
                     <Separator color="brown" style={{width:"100%",margin:"5px",padding:"1px"}}></Separator> 
-            <div style={{borderRadius:9999,padding:"15px",border:"dashed #2B3437 2px ",background:track.current>=2?"#2B3437":"#FFFFFF",width:"fit-content"}}>  
-            <Text size={"3"} weight={"regular"} style={{fontFamily:"Plus Jakarta Sans",color:track.current>=2?"#FFFFFF":"#2B3437",}}>
+                    
+            <div style={{borderRadius: "50%",         
+    
+    width: "200px", 
+    height:"50px",           
+    display: "flex",             
+    justifyContent: "center",    
+    alignItems: "center", 
+    border:"dashed #2B3437 2px ",background:track.current>=2?"#2B3437":"#FFFFFF"   }}>  
+            <Text size={"4"} weight={"regular"} style={{fontFamily:"Plus Jakarta Sans",color:track.current>=2?"#FFFFFF":"#2B3437",}}>
                         2
                     </Text>
                     </div>  
                     <Separator color="brown" style={{width:"100%",margin:"5px",padding:"1px"}}></Separator> 
-             <div style={{borderRadius:9999,padding:"15px",border:"dashed #2B3437 2px ",background:track.current==3?"#2B3437":"#FFFFFF",width:"fit-content"}}>  
+             <div style={{
+                borderRadius: "50%",
+                width: "200px", 
+    height:"50px",           
+    display: "flex",             
+    justifyContent: "center",    
+    alignItems: "center", 
+    border:"dashed #2B3437 2px ",background:track.current>=3?"#2B3437":"#FFFFFF" 
+
+             }}>  
             <Text size={"3"} weight={"regular"} style={{fontFamily:"Plus Jakarta Sans",color:track.current==3?"#FFFFFF":"#2B3437",}}>
                         3
                     </Text>
@@ -216,12 +261,12 @@ const create=async()=>{
             </div>
        {track.current==1?
        <div style={{marginTop:"10px",width:"100%",display:'flex',flexDirection:"column",height:"fit-content",gap:"5px"}}>
-        <div style={{padding:"5px",background:"#FFFFFF",width:"fit-content",borderRadius:"10px"}}><MoveLeft onClick={()=>check_track(1)}></MoveLeft>
+        <div style={{padding:"5px",background:"#EAE4DA",width:"fit-content",borderRadius:"10px",border:"1px solid #D8D0C5"}}><MoveLeft color="#434749" onClick={()=>check_track(1)}></MoveLeft>
         </div>
         <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
 
-            <Text size={"4"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
-            House Details
+           <Text size={"4"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749",display:"flex",flexDirection:"row",alignItems:"center",gap:"3px"}}>
+            <Separator  style={{padding:"3px",background:"#79270F",borderRadius:"2px"}} orientation={"vertical"}></Separator>House Details
             </Text>
             <Text size={"2"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
             Enter the name of the house, rooms available and the type of house below
@@ -236,7 +281,7 @@ const create=async()=>{
             </Text>
         <TextField.Root
                         id="last_name"
-                        style={{width:"100%",padding:"5px",color:"#2B3437"}}
+                        style={{width:"100%",padding:"5px",color:"#2B3437",background:"#EAE4DA"}}
                         size="3"
                        
                         type="text"
@@ -258,7 +303,7 @@ const create=async()=>{
             </Text>
         <TextField.Root
                         id="last_name"
-                        style={{width:"100%",padding:"5px",color:"#2B3437"}}
+                        style={{width:"100%",padding:"5px",color:"#2B3437",background:"#EAE4DA"}}
                         size="3"
                        
                         type="number"
@@ -280,7 +325,7 @@ const create=async()=>{
          <Text size={"3"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
             Choose House type
             </Text>
-        <select name="type" style={{border:"solid 1px black",borderRadius:"5px"}} onChange={item_change}>
+        <select name="type" style={{border:"solid 1px #D8D0C5",borderRadius:"5px",background:"#EAE4DA",color:"#2B3437"}} onChange={item_change}>
             <option value={""}>Choose type of house</option>
             <option value={"single"}>Single</option>
             <option value={"bedsitter"}>Bedsitter</option>
@@ -299,12 +344,12 @@ const create=async()=>{
             </div>
        :track.current==2?
     <div style={{marginTop:"10px",width:"100%",display:'flex',flexDirection:"column",height:"fit-content",gap:"5px"}}>
-        <div style={{padding:"5px",background:"#FFFFFF",width:"fit-content",borderRadius:"10px"}}><MoveLeft onClick={()=>check_track(1)}></MoveLeft>
+        <div style={{padding:"5px",background:"#EAE4DA",width:"fit-content",borderRadius:"10px",border:"1px solid #D8D0C5"}}><MoveLeft color="#434749" onClick={()=>check_track(1)}></MoveLeft>
         </div>
         <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
 
-            <Text size={"4"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
-            House Location
+            <Text size={"4"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749",display:"flex",flexDirection:"row",alignItems:"center",gap:"3px"}}>
+            <Separator  style={{padding:"3px",background:"#79270F",borderRadius:"2px"}} orientation={"vertical"}></Separator>House Location
             </Text>
             <Text size={"2"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
             Enter the name of the city, location and the services below
@@ -316,7 +361,7 @@ const create=async()=>{
          <Text size={"3"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
             Choose City
             </Text>
-        <select name="city" style={{border:"solid 1px black",borderRadius:"5px"}} onChange={location_change}>
+        <select name="city" style={{border:"solid 1px #D8D0C5",borderRadius:"5px",background:"#EAE4DA"}} onChange={location_change}>
             <option value={""}>Choose city</option>
             <option value={"Nairobi"}>Nairobi</option>
             <option value={"Mombasa"}>Mombasa</option>
@@ -329,7 +374,8 @@ const create=async()=>{
          <Text size={"3"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
             Choose Town
             </Text>
-        <select name="town" style={{border:"solid 1px black",borderRadius:"5px"}} onChange={location_change}>
+        <select name="town" style={{border:"solid 1px #D8D0C5",borderRadius:"5px",background:"#EAE4DA"}} onChange={location_change}>
+            
              {location.city=="Kakamega"?
         Kakamega.map((values,key)=>(
             <option key={key} value={values}>{values}</option>
@@ -346,9 +392,14 @@ const create=async()=>{
         </select>
         </div>
         <button  type="button"
-        style={{marginTop:"5px",display:"flex",position:"relative",width:"100%"
-            ,justifyContent:"center",padding:"5px",border:"solid 1px #434749",borderRadius:"5px"}} 
-        onClick={nav}>Use Current Location</button>
+        style={{marginTop:"5px",display:"flex",position:"relative",width:"100%",background:"#EAE4DA"
+            ,justifyContent:"center",alignItems:"center",padding:"2px",border:"solid 1px #C4775D",borderRadius:"5px",gap:"5px"}} 
+        onClick={nav}>
+            <MapPin size={"20px"} color="#C4775D"></MapPin>
+            <Text size={"5"} weight={"medium"} style={{fontFamily:"Plus Jakarta Sans",color:"#C4775D"}}>
+                  Use Current Location
+                  </Text> 
+            </button>
        
 
         <div style={{width:"100%",display:"flex",flexDirection:"column",gap:"2px"}}> 
@@ -386,21 +437,24 @@ const create=async()=>{
             </Text>
         </div>
         </div>
-        <button type="button" style={{background:"#2B3437",display:"flex",position:"relative",width:"100%",bottom:"-5px",justifyContent:"center",padding:"5px",border:"solid 1px #434749",borderRadius:"5px"}} onClick={()=>check_track(2)}>
+        <button type="button" style={{background:"#2B3437",display:"flex",position:"relative",width:"100%",bottom:"-5px",justifyContent:"center",padding:"5px",border:"solid 1px #EAE4DA",borderRadius:"5px"}} onClick={()=>check_track(2)}>
          <Text size={"5"} weight={"medium"} style={{fontFamily:"Plus Jakarta Sans",color:"#FFFFFF"}}>
                   Confirm
                   </Text> 
         </button>
+        
+
+        
         </div>
         :
         
         <div style={{marginTop:"10px",width:"100%",display:'flex',flexDirection:"column",height:"fit-content",gap:"5px"}}>
-        <div style={{padding:"5px",background:"#FFFFFF",width:"fit-content",borderRadius:"10px"}}><MoveLeft onClick={()=>check_track(1)}></MoveLeft>
+         <div style={{padding:"5px",background:"#EAE4DA",width:"fit-content",borderRadius:"10px",border:"1px solid #D8D0C5"}}><MoveLeft color="#434749" onClick={()=>check_track(1)}></MoveLeft>
         </div>
         <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
 
-            <Text size={"4"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
-            House Images
+            <Text size={"4"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749",display:"flex",flexDirection:"row",alignItems:"center",gap:"3px"}}>
+            <Separator  style={{padding:"3px",background:"#79270F",borderRadius:"2px"}} orientation={"vertical"}></Separator>House Images
             </Text>
             <Text size={"2"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
             Enter the name of the city, location and the services below
