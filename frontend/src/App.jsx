@@ -21,7 +21,11 @@ function App() {
     <Toaster />
     <Router>
       <Routes>
-        <Route path="/reg" element={<Register/>}/>
+        <Route path="/reg" element={
+          <NavBar>
+          <Register/>
+          </NavBar>
+          }/>
         <Route path="/register" element={
           <Auth>
           <NavBar>
