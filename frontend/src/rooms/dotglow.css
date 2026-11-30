@@ -1,0 +1,36 @@
+.glow-circle {
+  
+  border-radius: 50%;
+  border: 2px solid var(--glow-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--glow-color) 5%, transparent);
+  
+  /* The glow effect */
+  box-shadow: 
+    0 0 8px var(--glow-color),
+    0 0 16px var(--glow-color),
+    0 0 24px var(--glow-color);
+  
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 
+      0 0 8px var(--glow-color),
+      0 0 16px var(--glow-color),
+      0 0 24px var(--glow-color);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+    box-shadow: 
+      0 0 12px var(--glow-color),
+      0 0 24px var(--glow-color),
+      0 0 40px var(--glow-color);
+  }
+}
