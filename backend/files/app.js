@@ -7,6 +7,8 @@ import House from "./actions/house.js";
 import ALl_Fetch from "./actions/fetch_all.js";
 import { configDotenv } from "dotenv";
 import UploadImage from "./actions/Upload.js";
+import KeyUpload from "./actions/Keys.js";
+import Get_all from "./actions/get_data.js";
 configDotenv()
 const app= express();
 const config=cors({origin:[process.env.frontend_url,"http://localhost:5173"],methods:["POST","GET"],credentials:true});
@@ -17,4 +19,6 @@ app.post("/api/register",Register);
 app.post("/api/register_house",House);
 app.post("/api/upload_house",mult_config.array('mmustimages',3),UploadImage);
 app.get("/api/get_all",ALl_Fetch);
+app.post("/api/keys_upload",KeyUpload);
+app.post("/api/get_data",Get_all);
 export default app;
