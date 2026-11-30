@@ -13,6 +13,7 @@ import Landing from "./forms/landing";
 import N from "./forms/new";
 import { Toaster } from "@/components/ui/sonner"
 import Register from "./rooms/register_rooms";
+import Fetch_Rooms from "./rooms/fetch_rooms";
 function App() {
 
 
@@ -21,6 +22,11 @@ function App() {
     <Toaster />
     <Router>
       <Routes>
+        <Route path="/fetch_rooms" element={<NavBar>
+          
+          <Fetch_Rooms/>
+          </NavBar>
+          }/>
         <Route path="/reg" element={
           <NavBar>
           <Register/>
