@@ -46,9 +46,10 @@ export default function NavBar({children}){
         <Avatar fallback="MN"></Avatar>
         <X onClick={handle_nav}></X>
         </div>
-        <div style={{width:"100%",height:"100%",display:"flex"}}>
-
-            <button onClick={()=>navigate('/reg')}>Register House</button>
+        <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column"}}>
+            <button style={{width:"100%",height:"fit-content"}} onClick={()=>{navigate('/fetch_rooms');setnav(false);}}>Dashboard</button>
+            <button style={{width:"100%",height:"fit-content"}} onClick={()=>{navigate('/reg');setnav(false);}}>Register House</button>
+            
         </div>
         <div style={{display:"flex",width:"100%",height:"fit-content",position:"sticky",
         justifyContent:"center",alignItems:"center"}}>
