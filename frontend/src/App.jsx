@@ -1,5 +1,5 @@
 import "@radix-ui/themes/styles.css"
-import { Theme } from "@radix-ui/themes/dist/cjs/index.js";
+import { Theme } from "@radix-ui/themes";
 import {BrowserRouter as Router, Route,Routes} from "react-router-dom";
 import './App.css'
 import "./index.css"
