@@ -1,8 +1,8 @@
 import { useState } from "react";
 import axios_client from "../axios/axios";
 import { useEffect } from "react";
-import { Card,Badge,Text,TextField } from "@radix-ui/themes";
-import { DollarSign, Dot, FileBadge, MapPin, Search, SearchCheck, SearchCode, Settings, ShieldUser, ShoppingCart, Wifi } from "lucide-react";
+import { Card,Badge,Text,TextField, Theme } from "@radix-ui/themes";
+import { DollarSign, Dot, FileBadge, House, MapPin, Search, SearchCheck, SearchCode, Settings, ShieldUser, ShoppingCart, Wifi } from "lucide-react";
 import "./dotglow.css"
 import { Heart, Tag, Camera, CalendarDays } from "lucide-react";
 import im1 from "./im1.png"
@@ -12,7 +12,9 @@ import {
   CarouselItem,
   
 } from "@/components/ui/carousel"
+import { Select } from "@radix-ui/themes";
 export default function Fetch_Rooms(){
+  const [value, setValue] = useState(0);
     const[data,setdata]=useState([])
     const [keys,setkeys]=useState([])
    const[location,setlocation]=useState([])
@@ -83,9 +85,9 @@ const downloadWithProgress = (getUrl) => {
         images.flat().forEach((url) => URL.revokeObjectURL(url))
     }
 }, [images])
-useEffect(()=>{
-  fetch()
-},[])
+// useEffect(()=>{
+//   fetch()
+// },[])
 const [api, setApi] = useState(null);
 const [current, setCurrent] = useState(0);
 const [count, setCount] = useState(0);
@@ -169,10 +171,36 @@ useEffect(() => {
     {/* {data.map((v,index)=>( */}
         <div style={{padding:"5px"}}>
         <div style={{marginBottom:"5px"}}>
+         <Select.Root value={value} onValueChange={setValue} >
+        
+        <Select.Trigger variant="surface" color="crimson" style={{borderRadius:"30px",background:"#2B3437",color:"#FFFFFF"}}>
+          <div style={{display:"flex",flexDirection:"row",gap:"5px",alignItems:"center"}}>
+            <House size={16} />
+            {value === 0 ? "All Houses" :value === 1? "Single Rooms":
+            value === 2 ?"Bedsitter": value === 3? "Bedroom":"Apartment"
+            }
+          </div>
+        </Select.Trigger>
+        
+        <Select.Content style={{display:"flex",height:"fit-content"}}>
+          <Select.Item value={0} >
+             All Houses
+        
+          </Select.Item>
+          <Select.Item value={1}>Single Rooms</Select.Item>
+           <Select.Item value={2}>Bedsitter</Select.Item>
+            <Select.Item value={3}>Bedroom</Select.Item>
+             <Select.Item value={4}>Apartment</Select.Item>
+        </Select.Content>
+        
+      </Select.Root>
+      </div>
+{/*         
+        <div style={{marginBottom:"5px"}}>
            <div style={{border:"dashed 1px black",width:"fit-content",borderRadius:"10px",background:"#2B3437",padding:"5px"}}>
                         <Text size={"3"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#FFFFFF"}}>All Houses</Text>
                     </div>
-          </div>  
+          </div>   */}
         <>
 <>
 <Carousel
@@ -225,14 +253,14 @@ useEffect(() => {
           </div>
 
           {/* For Sale tag */}
-          <div style={{
+          {/* <div style={{
             position: 'absolute', top: '16px', left: '16px',
             display: 'flex', alignItems: 'center', gap: '5px',
             background: '#2B3437', padding: '4px 10px', borderRadius: '9999px',
           }}>
             <Tag size={14} color="#FFFFFF" />
             <Text size="2" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>For Sale</Text>
-          </div>
+          </div> */}
 
           {/* Favourite */}
           <button
