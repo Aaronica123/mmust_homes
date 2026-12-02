@@ -13,13 +13,28 @@ import {
   
 } from "@/components/ui/carousel"
 import { Select } from "@radix-ui/themes";
+import { useNavigate } from "react-router-dom";
 export default function Fetch_Rooms(){
   const [value, setValue] = useState(0);
     const[data,setdata]=useState([])
     const [keys,setkeys]=useState([])
    const[location,setlocation]=useState([])
    const [images,setimages]=useState([]);
-
+   const nav=useNavigate();
+   const loc=(index)=>{
+    const children=data[index][6]
+    const im=images[index]
+    console.log(data[index][6])
+    console.log(images[index])
+    console.log(im)
+    console.log(children)
+    nav('/map',{
+      state:{
+        children,
+        im
+      }
+    })
+   }
 const downloadWithProgress = (getUrl) => {
     return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest()
@@ -85,9 +100,9 @@ const downloadWithProgress = (getUrl) => {
         images.flat().forEach((url) => URL.revokeObjectURL(url))
     }
 }, [images])
-// useEffect(()=>{
-//   fetch()
-// },[])
+useEffect(()=>{
+  fetch()
+},[])
 const [api, setApi] = useState(null);
 const [current, setCurrent] = useState(0);
 const [count, setCount] = useState(0);
@@ -209,501 +224,173 @@ useEffect(() => {
   opts={{ align: 'start', loop: false, dragFree: false }}
 >
   <CarouselContent className="ml-0">
-    {/* {data.map((val,d_index)=>( */}
+    {data.map((val,d_index)=>(
+    <CarouselItem key={d_index}  className="pl-0 basis-full">
+      <Card
+        size={2}
+        className="my-card"
+        style={{
+          width: '100%',
+          height: 'fit-content',
+          display: 'flex',
+          flexDirection: 'column',
+          padding: 0,
+          overflow: 'hidden',
+          background: '#FFFFFF',
+          borderRadius: '16px',
+          boxShadow: "var(--shadow-3)"
+        }}
+      >
+        {/* Inset image area with overlays */}
+        <div style={{ position: 'relative', padding: '8px 8px 0 8px', boxSizing: 'border-box' }}>
+          <div style={{ width: "100%", borderRadius: '12px', overflow: 'hidden' }}>
+            <img
+              src={im1}
+              alt=""
+              style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
+            />
+
+            {/* {images.map((d,index)=>(
+              index==d_index?
+              d.map((vd,ind)=>(
+                ind==0?
+                <img
+              src={vd}
+              alt=""
+              style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
+            />
+            :""
+              ))
+              :""
+              
+            ))} */}
+          </div>
+
+          {/* For Sale tag */}
+          <div style={{
+            position: 'absolute', top: '16px', left: '16px',
+            display: 'flex', alignItems: 'center', gap: '5px',
+            background: '#2B3437', padding: '4px 10px', borderRadius: '9999px',
+          }}>
+            <Tag size={14} color="#FFFFFF" />
+            <Text size="2" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>For Sale</Text>
+          </div>
+
+          {/* Favourite */}
+          <button
+            aria-label="Save house"
+            style={{
+              position: 'absolute', top: '16px', right: '16px',
+              width: '32px', height: '32px', borderRadius: '9999px',
+              background: 'rgba(255,255,255,0.9)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}
+          >
+            <Heart size={18} color="#2B3437" />
+          </button>
+
+          {/* Photo counter */}
+          <div style={{
+            position: 'absolute', bottom: '8px', right: '16px',
+            display: 'flex', alignItems: 'center', gap: '5px',
+            background: 'rgba(43,52,55,0.85)', padding: '3px 10px', borderRadius: '9999px',
+          }}>
+            <Camera size={14} color="#FFFFFF" />
+            <Text size="1" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>1 / 5</Text>
+          </div>
+        </div>
+
+        {/* Details */}
+        <div style={{ width: '100%', minWidth: 0, padding: '10px 12px 12px', boxSizing: 'border-box', height: "100%" }}>
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'flex-start' }}>
+            <div style={{ gap: '3px', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+              {/* {val.map((v,ind)=>(
+                ind==2?
+                <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
+              {v} Houses
+              </Text>:""
+              ))}
+              {location.map((da,index)=>(
+                index==d_index?
+                <Text size="2" key={index} weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
+                <MapPin size={"16px"}></MapPin>
+                <div style={{display:"flex",flexDirection:"row"}}>
+                  {da.map((v,ind)=>(
+                    ind==0?
+                    <div key={ind} style={{marginRight:"8px"}}>{v}</div>:v
+
+                  ))}
+                </div>
+              </Text>
+              :""
+              ))} */}
+
+              <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
+                Jumeirah Housing
+              </Text>
+              <Text size="2" weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
+                <MapPin size={"16px"}></MapPin>
+                Kakamega, Lurambi
+              </Text>
+            </div>
+            <Badge color="green" radius="full" style={{ flexShrink: 0 }}>
+              <div className="glow-circle" style={{ "--glow-color": "#0ece37", background: "#0ece37" }}>
+                <Dot color={"#0ece37"} size="5px" fill="#0ece37" />
+              </div>
+              <Text size="2" weight="regular" style={{ fontFamily: 'Plus Jakarta Sans' }}>Available</Text>
+            </Badge>
+          </div>
+
+          {/* Divider */}
+          <div style={{ height: '1px', background: '#EDE6DE', margin: '10px 0 8px' }} />
+
+          <Text size="5" weight="bold" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>
+            Ksh 5000
+          </Text>
+
+          {/* Amenities */}
+          <div style={{
+            marginTop: '10px', borderRadius: '10px', padding: '8px 4px',
+            background: '#F7F5F0', width: '100%', boxSizing: 'border-box',
+            display: 'flex', flexDirection: 'row',
+            justifyContent: 'space-evenly', alignItems: 'center',
+          }}>
+            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+              <Wifi size={18} color="#C86A4B" />
+              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Wifi</Text>
+            </div>
+            <div style={{ width: '1px', height: '18px', background: '#E0D6CA' }} />
+            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+              <DollarSign size={18} color="#C86A4B" />
+              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Discount</Text>
+            </div>
+            <div style={{ width: '1px', height: '18px', background: '#E0D6CA' }} />
+            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+              <ShieldUser size={18} color="#C86A4B" />
+              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Secure</Text>
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div style={{ display: 'flex', flexDirection: 'row', width: '100%', gap: '10px', marginTop: '10px' }}>
+            <button onClick={()=>loc(d_index)} style={{ width: '100%', background: '#2B3437', borderRadius: '8px', padding: '8px 4px' }}>
+              <Text size="3" weight="medium" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
+                <CalendarDays size={18} color="#FFFFFF" />
+                View Location
+              </Text>
+            </button>
+            <button style={{ width: '100%', border: '1px solid #C4775D', borderRadius: '8px', padding: '8px 4px' }}>
+              <Text size="3" weight="medium" style={{ fontFamily: 'Plus Jakarta Sans', color: '#C4775D', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
+                <ShoppingCart size={18} color="#C4775D" />
+                Add To Cart
+              </Text>
+            </button>
+          </div>
+        </div>
+      </Card>
+    </CarouselItem>
     
-    <CarouselItem  className="pl-0 basis-full">
-      <Card
-        size={2}
-        className="my-card"
-        style={{
-          width: '100%',
-          height: 'fit-content',
-          display: 'flex',
-          flexDirection: 'column',
-          padding: 0,
-          overflow: 'hidden',
-          background: '#FFFFFF',
-          borderRadius: '16px',
-          boxShadow: "var(--shadow-3)"
-        }}
-      >
-        {/* Inset image area with overlays */}
-        <div style={{ position: 'relative', padding: '8px 8px 0 8px', boxSizing: 'border-box' }}>
-          <div style={{ width: "100%", borderRadius: '12px', overflow: 'hidden' }}>
-            <img
-              src={im1}
-              alt=""
-              style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
-            />
-
-            {/* {images.map((d,index)=>(
-              index==d_index?
-              d.map((vd,ind)=>(
-                ind==0?
-                <img
-              src={vd}
-              alt=""
-              style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
-            />
-            :""
-              ))
-              :""
-              
-            ))} */}
-          </div>
-
-          {/* For Sale tag */}
-          {/* <div style={{
-            position: 'absolute', top: '16px', left: '16px',
-            display: 'flex', alignItems: 'center', gap: '5px',
-            background: '#2B3437', padding: '4px 10px', borderRadius: '9999px',
-          }}>
-            <Tag size={14} color="#FFFFFF" />
-            <Text size="2" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>For Sale</Text>
-          </div> */}
-
-          {/* Favourite */}
-          <button
-            aria-label="Save house"
-            style={{
-              position: 'absolute', top: '16px', right: '16px',
-              width: '32px', height: '32px', borderRadius: '9999px',
-              background: 'rgba(255,255,255,0.9)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}
-          >
-            <Heart size={18} color="#2B3437" />
-          </button>
-
-          {/* Photo counter */}
-          <div style={{
-            position: 'absolute', bottom: '8px', right: '16px',
-            display: 'flex', alignItems: 'center', gap: '5px',
-            background: 'rgba(43,52,55,0.85)', padding: '3px 10px', borderRadius: '9999px',
-          }}>
-            <Camera size={14} color="#FFFFFF" />
-            <Text size="1" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>1 / 5</Text>
-          </div>
-        </div>
-
-        {/* Details */}
-        <div style={{ width: '100%', minWidth: 0, padding: '10px 12px 12px', boxSizing: 'border-box', height: "100%" }}>
-          <div style={{ width: '100%', display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'flex-start' }}>
-            <div style={{ gap: '3px', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-              {/* {val.map((v,ind)=>(
-                ind==2?
-                <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
-              {v} Houses
-              </Text>:""
-              ))}
-              {location.map((da,index)=>(
-                index==d_index?
-                <Text size="2" key={index} weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
-                <MapPin size={"16px"}></MapPin>
-                <div style={{display:"flex",flexDirection:"row"}}>
-                  {da.map((v,ind)=>(
-                    ind==0?
-                    <div key={ind} style={{marginRight:"8px"}}>{v}</div>:v
-
-                  ))}
-                </div>
-              </Text>
-              :""
-              ))} */}
-
-              <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
-                Jumeirah Housing
-              </Text>
-              <Text size="2" weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
-                <MapPin size={"16px"}></MapPin>
-                Kakamega, Lurambi
-              </Text>
-            </div>
-            <Badge color="green" radius="full" style={{ flexShrink: 0 }}>
-              <div className="glow-circle" style={{ "--glow-color": "#0ece37", background: "#0ece37" }}>
-                <Dot color={"#0ece37"} size="5px" fill="#0ece37" />
-              </div>
-              <Text size="2" weight="regular" style={{ fontFamily: 'Plus Jakarta Sans' }}>Available</Text>
-            </Badge>
-          </div>
-
-          {/* Divider */}
-          <div style={{ height: '1px', background: '#EDE6DE', margin: '10px 0 8px' }} />
-
-          <Text size="5" weight="bold" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>
-            Ksh 5000
-          </Text>
-
-          {/* Amenities */}
-          <div style={{
-            marginTop: '10px', borderRadius: '10px', padding: '8px 4px',
-            background: '#F7F5F0', width: '100%', boxSizing: 'border-box',
-            display: 'flex', flexDirection: 'row',
-            justifyContent: 'space-evenly', alignItems: 'center',
-          }}>
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <Wifi size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Wifi</Text>
-            </div>
-            <div style={{ width: '1px', height: '18px', background: '#E0D6CA' }} />
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <DollarSign size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Discount</Text>
-            </div>
-            <div style={{ width: '1px', height: '18px', background: '#E0D6CA' }} />
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <ShieldUser size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Secure</Text>
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div style={{ display: 'flex', flexDirection: 'row', width: '100%', gap: '10px', marginTop: '10px' }}>
-            <button style={{ width: '100%', background: '#2B3437', borderRadius: '8px', padding: '8px 4px' }}>
-              <Text size="3" weight="medium" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-                <CalendarDays size={18} color="#FFFFFF" />
-                View Location
-              </Text>
-            </button>
-            <button style={{ width: '100%', border: '1px solid #C4775D', borderRadius: '8px', padding: '8px 4px' }}>
-              <Text size="3" weight="medium" style={{ fontFamily: 'Plus Jakarta Sans', color: '#C4775D', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-                <ShoppingCart size={18} color="#C4775D" />
-                Add To Cart
-              </Text>
-            </button>
-          </div>
-        </div>
-      </Card>
-    </CarouselItem>
-    <CarouselItem  className="pl-0 basis-full">
-      <Card
-        size={2}
-        className="my-card"
-        style={{
-          width: '100%',
-          height: 'fit-content',
-          display: 'flex',
-          flexDirection: 'column',
-          padding: 0,
-          overflow: 'hidden',
-          background: '#FFFFFF',
-          borderRadius: '16px',
-          boxShadow: "var(--shadow-3)"
-        }}
-      >
-        {/* Inset image area with overlays */}
-        <div style={{ position: 'relative', padding: '8px 8px 0 8px', boxSizing: 'border-box' }}>
-          <div style={{ width: "100%", borderRadius: '12px', overflow: 'hidden' }}>
-            <img
-              src={im1}
-              alt=""
-              style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
-            />
-
-            {/* {images.map((d,index)=>(
-              index==d_index?
-              d.map((vd,ind)=>(
-                ind==0?
-                <img
-              src={vd}
-              alt=""
-              style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
-            />
-            :""
-              ))
-              :""
-              
-            ))} */}
-          </div>
-
-          {/* For Sale tag */}
-          <div style={{
-            position: 'absolute', top: '16px', left: '16px',
-            display: 'flex', alignItems: 'center', gap: '5px',
-            background: '#2B3437', padding: '4px 10px', borderRadius: '9999px',
-          }}>
-            <Tag size={14} color="#FFFFFF" />
-            <Text size="2" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>For Sale</Text>
-          </div>
-
-          {/* Favourite */}
-          <button
-            aria-label="Save house"
-            style={{
-              position: 'absolute', top: '16px', right: '16px',
-              width: '32px', height: '32px', borderRadius: '9999px',
-              background: 'rgba(255,255,255,0.9)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}
-          >
-            <Heart size={18} color="#2B3437" />
-          </button>
-
-          {/* Photo counter */}
-          <div style={{
-            position: 'absolute', bottom: '8px', right: '16px',
-            display: 'flex', alignItems: 'center', gap: '5px',
-            background: 'rgba(43,52,55,0.85)', padding: '3px 10px', borderRadius: '9999px',
-          }}>
-            <Camera size={14} color="#FFFFFF" />
-            <Text size="1" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>1 / 5</Text>
-          </div>
-        </div>
-
-        {/* Details */}
-        <div style={{ width: '100%', minWidth: 0, padding: '10px 12px 12px', boxSizing: 'border-box', height: "100%" }}>
-          <div style={{ width: '100%', display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'flex-start' }}>
-            <div style={{ gap: '3px', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-              {/* {val.map((v,ind)=>(
-                ind==2?
-                <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
-              {v} Houses
-              </Text>:""
-              ))}
-              {location.map((da,index)=>(
-                index==d_index?
-                <Text size="2" key={index} weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
-                <MapPin size={"16px"}></MapPin>
-                <div style={{display:"flex",flexDirection:"row"}}>
-                  {da.map((v,ind)=>(
-                    ind==0?
-                    <div key={ind} style={{marginRight:"8px"}}>{v}</div>:v
-
-                  ))}
-                </div>
-              </Text>
-              :""
-              ))} */}
-
-              <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
-                Jumeirah Housing
-              </Text>
-              <Text size="2" weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
-                <MapPin size={"16px"}></MapPin>
-                Kakamega, Lurambi
-              </Text>
-            </div>
-            <Badge color="green" radius="full" style={{ flexShrink: 0 }}>
-              <div className="glow-circle" style={{ "--glow-color": "#0ece37", background: "#0ece37" }}>
-                <Dot color={"#0ece37"} size="5px" fill="#0ece37" />
-              </div>
-              <Text size="2" weight="regular" style={{ fontFamily: 'Plus Jakarta Sans' }}>Available</Text>
-            </Badge>
-          </div>
-
-          {/* Divider */}
-          <div style={{ height: '1px', background: '#EDE6DE', margin: '10px 0 8px' }} />
-
-          <Text size="5" weight="bold" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>
-            Ksh 5000
-          </Text>
-
-          {/* Amenities */}
-          <div style={{
-            marginTop: '10px', borderRadius: '10px', padding: '8px 4px',
-            background: '#F7F5F0', width: '100%', boxSizing: 'border-box',
-            display: 'flex', flexDirection: 'row',
-            justifyContent: 'space-evenly', alignItems: 'center',
-          }}>
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <Wifi size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Wifi</Text>
-            </div>
-            <div style={{ width: '1px', height: '18px', background: '#E0D6CA' }} />
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <DollarSign size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Discount</Text>
-            </div>
-            <div style={{ width: '1px', height: '18px', background: '#E0D6CA' }} />
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <ShieldUser size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Secure</Text>
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div style={{ display: 'flex', flexDirection: 'row', width: '100%', gap: '10px', marginTop: '10px' }}>
-            <button style={{ width: '100%', background: '#2B3437', borderRadius: '8px', padding: '8px 4px' }}>
-              <Text size="3" weight="medium" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-                <CalendarDays size={18} color="#FFFFFF" />
-                View Location
-              </Text>
-            </button>
-            <button style={{ width: '100%', border: '1px solid #C4775D', borderRadius: '8px', padding: '8px 4px' }}>
-              <Text size="3" weight="medium" style={{ fontFamily: 'Plus Jakarta Sans', color: '#C4775D', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-                <ShoppingCart size={18} color="#C4775D" />
-                Add To Cart
-              </Text>
-            </button>
-          </div>
-        </div>
-      </Card>
-    </CarouselItem>
-    <CarouselItem  className="pl-0 basis-full">
-      <Card
-        size={2}
-        className="my-card"
-        style={{
-          width: '100%',
-          height: 'fit-content',
-          display: 'flex',
-          flexDirection: 'column',
-          padding: 0,
-          overflow: 'hidden',
-          background: '#FFFFFF',
-          borderRadius: '16px',
-          boxShadow: "var(--shadow-3)"
-        }}
-      >
-        {/* Inset image area with overlays */}
-        <div style={{ position: 'relative', padding: '8px 8px 0 8px', boxSizing: 'border-box' }}>
-          <div style={{ width: "100%", borderRadius: '12px', overflow: 'hidden' }}>
-            <img
-              src={im1}
-              alt=""
-              style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
-            />
-
-            {/* {images.map((d,index)=>(
-              index==d_index?
-              d.map((vd,ind)=>(
-                ind==0?
-                <img
-              src={vd}
-              alt=""
-              style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
-            />
-            :""
-              ))
-              :""
-              
-            ))} */}
-          </div>
-
-          {/* For Sale tag */}
-          <div style={{
-            position: 'absolute', top: '16px', left: '16px',
-            display: 'flex', alignItems: 'center', gap: '5px',
-            background: '#2B3437', padding: '4px 10px', borderRadius: '9999px',
-          }}>
-            <Tag size={14} color="#FFFFFF" />
-            <Text size="2" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>For Sale</Text>
-          </div>
-
-          {/* Favourite */}
-          <button
-            aria-label="Save house"
-            style={{
-              position: 'absolute', top: '16px', right: '16px',
-              width: '32px', height: '32px', borderRadius: '9999px',
-              background: 'rgba(255,255,255,0.9)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}
-          >
-            <Heart size={18} color="#2B3437" />
-          </button>
-
-          {/* Photo counter */}
-          <div style={{
-            position: 'absolute', bottom: '8px', right: '16px',
-            display: 'flex', alignItems: 'center', gap: '5px',
-            background: 'rgba(43,52,55,0.85)', padding: '3px 10px', borderRadius: '9999px',
-          }}>
-            <Camera size={14} color="#FFFFFF" />
-            <Text size="1" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>1 / 5</Text>
-          </div>
-        </div>
-
-        {/* Details */}
-        <div style={{ width: '100%', minWidth: 0, padding: '10px 12px 12px', boxSizing: 'border-box', height: "100%" }}>
-          <div style={{ width: '100%', display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'flex-start' }}>
-            <div style={{ gap: '3px', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-              {/* {val.map((v,ind)=>(
-                ind==2?
-                <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
-              {v} Houses
-              </Text>:""
-              ))}
-              {location.map((da,index)=>(
-                index==d_index?
-                <Text size="2" key={index} weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
-                <MapPin size={"16px"}></MapPin>
-                <div style={{display:"flex",flexDirection:"row"}}>
-                  {da.map((v,ind)=>(
-                    ind==0?
-                    <div key={ind} style={{marginRight:"8px"}}>{v}</div>:v
-
-                  ))}
-                </div>
-              </Text>
-              :""
-              ))} */}
-
-              <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
-                Jumeirah Housing
-              </Text>
-              <Text size="2" weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
-                <MapPin size={"16px"}></MapPin>
-                Kakamega, Lurambi
-              </Text>
-            </div>
-            <Badge color="green" radius="full" style={{ flexShrink: 0 }}>
-              <div className="glow-circle" style={{ "--glow-color": "#0ece37", background: "#0ece37" }}>
-                <Dot color={"#0ece37"} size="5px" fill="#0ece37" />
-              </div>
-              <Text size="2" weight="regular" style={{ fontFamily: 'Plus Jakarta Sans' }}>Available</Text>
-            </Badge>
-          </div>
-
-          {/* Divider */}
-          <div style={{ height: '1px', background: '#EDE6DE', margin: '10px 0 8px' }} />
-
-          <Text size="5" weight="bold" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>
-            Ksh 5000
-          </Text>
-
-          {/* Amenities */}
-          <div style={{
-            marginTop: '10px', borderRadius: '10px', padding: '8px 4px',
-            background: '#F7F5F0', width: '100%', boxSizing: 'border-box',
-            display: 'flex', flexDirection: 'row',
-            justifyContent: 'space-evenly', alignItems: 'center',
-          }}>
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <Wifi size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Wifi</Text>
-            </div>
-            <div style={{ width: '1px', height: '18px', background: '#E0D6CA' }} />
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <DollarSign size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Discount</Text>
-            </div>
-            <div style={{ width: '1px', height: '18px', background: '#E0D6CA' }} />
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              <ShieldUser size={18} color="#C86A4B" />
-              <Text size="2" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>Secure</Text>
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div style={{ display: 'flex', flexDirection: 'row', width: '100%', gap: '10px', marginTop: '10px' }}>
-            <button style={{ width: '100%', background: '#2B3437', borderRadius: '8px', padding: '8px 4px' }}>
-              <Text size="3" weight="medium" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-                <CalendarDays size={18} color="#FFFFFF" />
-                View Location
-              </Text>
-            </button>
-            <button style={{ width: '100%', border: '1px solid #C4775D', borderRadius: '8px', padding: '8px 4px' }}>
-              <Text size="3" weight="medium" style={{ fontFamily: 'Plus Jakarta Sans', color: '#C4775D', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px' }}>
-                <ShoppingCart size={18} color="#C4775D" />
-                Add To Cart
-              </Text>
-            </button>
-          </div>
-        </div>
-      </Card>
-    </CarouselItem>
-     {/* ))}  */}
+      ))}  
   </CarouselContent>
 </Carousel>
 
