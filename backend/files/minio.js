@@ -7,6 +7,6 @@ const min_client=new Minio.Client({
     useSSL:true,
     secretKey:process.env.secretKey,
     accessKey:process.env.accessKey,
-    endPoint:process.env.endPoint
+    endPoint:`${process.env.endPoint}/images`
 });
 export default min_client;
