@@ -1,38 +1,68 @@
 services:
-  container_1:
-    build: "./backend"
-    dockerfile: "Dockerfile"
+  mmustbackend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+       - endPoint=${endPoint}
+       - port=${port}
+       - accessKey=${accessKey}
+       - secretKey=${secretKey}
+       - path=${path}
+       - frontend_url=${frontendurl}
+       - secret_key=${api_key}
+       - url=${url}
+       - mongo_url=${mongo_url}
+    expose:
+      - "3001"
     ports:
-      - 3001:3001
+      - "3001:3001"
+    container_name: mmustbackend
     networks:
-      - mmust_homes_networks
+      - mmustnetwork
     env_file:
       - .env
-    healthcheck:
-      test: ["CMD", "curl","-f","http://localhost:3001"]
-      interval: 1m30s
-      timeout: 15s
-      retries: 5
-      start_period: 30s
-  frontend_container:
-    build: "/frontend"
-    dockerfile: Dockerfile
+
+  minio-container:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "9000"
+      - "9001"
     ports:
-      - 8001:8001
-    networks:
-      - mmust_homes_networks
+      - "9000:9000"
+      - "9001:9001"
     env_file:
-      - .env
+      - .env.minio
+    container_name: mmustminio
+    networks:
+      - mmustnetwork
+  
+  
+  nginx_container:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+        - VITE_SUPABASE_KEY=${VITE_SUPABASE_KEY}
+        - VITE_BACKEND_URL=${VITE_BACKEND_URL}
+        - VITE_GOOGLE_KEY=${VITE_GOOGLE_KEY}
+    ports:
+      - "80:80"
+    expose:
+      - "80"
+    container_name: nginx_container
     depends_on:
-      - container_1:
-          condition: service_healthy
-    healthcheck:
-      test: ["CMD","curl","-f", "http://localhost:8001"]
-      interval: 1m30s
-      timeout: 15s
-      retries: 5
-      start_period: 30s
+      - mmustbackend
+    networks:
+      - mmustnetwork
+    
 
 networks:
-  mmust_homes_networks:
-    driver: "bridge"
+ 
+  mmustnetwork:
+    driver: bridge
+  
+    

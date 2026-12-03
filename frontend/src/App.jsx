@@ -14,6 +14,9 @@ import N from "./forms/new";
 import { Toaster } from "@/components/ui/sonner"
 import Register from "./rooms/register_rooms";
 import Fetch_Rooms from "./rooms/fetch_rooms";
+import Map from "./rooms/map";
+import im1 from "./forms/images/im1.png"
+import im2 from "./forms/images/im2.png"
 function App() {
 
 
@@ -22,6 +25,7 @@ function App() {
     <Toaster />
     <Router>
       <Routes>
+       <Route path="/map" element={<Map im={[im1,im2]}></Map>} />
         <Route path="/fetch_rooms" element={<NavBar>
           
           <Fetch_Rooms/>
