@@ -2,7 +2,7 @@ import { useState } from "react"
 import axios_client from "../axios/axios";
 import {Card, Checkbox, CheckboxCards,Separator,TextField} from "@radix-ui/themes"
 import profile from "../forms/images/profile.png"
-import { Bed, Eye, EyeClosed, Home, House, IdCard, ImageUp, Lock, Mail, MapPin, MoveLeft, Plane, User } from "lucide-react";
+import { Bed, DollarSign, Eye, EyeClosed, Home, House, IdCard, ImageUp, Lock, Mail, MapPin, MoveLeft, Plane, User } from "lucide-react";
 import { Avatar,Text } from "@radix-ui/themes";
 import { useRef } from "react";
 import im1 from "./im1.png";
@@ -13,7 +13,7 @@ export default function Register(){
     const [prj,setprj]=useState([])
     const [percent,setp]=useState({im1:0,im2:0,im3:0})
     const [services,setservices]=useState({wifi:false,security:false,discount:false,accessibility:false});
-    const[item,setitem]=useState({name:"",type:"",available:""})
+    const[item,setitem]=useState({name:"",type:"",available:"",rent:0})
     const[location,setlocation]=useState({city:"",town:""})
     const[coordinates,setcoordinates]=useState({lat:"",long:""})
     const[track,settrack]=useState({current:1,back:false,next:true})
@@ -174,7 +174,8 @@ const create=async()=>{
         house_available:item.available,
         house_name:item.name,
         house_type:item.type,
-        services:services
+        services:services,
+        rent:item.rent
     })
     console.log(data.data)
     if(data.status==200){
@@ -186,7 +187,7 @@ const create=async()=>{
         if(da.status==200){
             alert("House was created successfully");
             setkeys({})
-            setitem({name:"",type:"",available:""})
+            setitem({name:"",type:"",available:"",rent:0})
             setservices({accessibility:false,wifi:false,security:false,discount:false})
             setlocation({city:"",town:""})
             setcoordinates({lat:"",long:""})
@@ -318,6 +319,27 @@ const create=async()=>{
                       >
                         <TextField.Slot>
                         <House></House>
+                        </TextField.Slot>
+                      </TextField.Root>    
+      </div>
+       <div style={{width:"100%",display:"flex",flexDirection:"column",gap:"2px"}}>
+         <Text size={"3"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
+            Rent
+            </Text>
+        <TextField.Root
+                        id="last_name"
+                        style={{width:"100%",padding:"5px",color:"#2B3437",background:"#EAE4DA"}}
+                        size="3"
+                       
+                        type="number"
+                        autoComplete="family-name"
+                        required
+                        value={item.rent} name="rent"
+                        onChange={item_change}
+                        placeholder="Enter charged monthly rate"
+                      >
+                        <TextField.Slot>
+                        <DollarSign></DollarSign>
                         </TextField.Slot>
                       </TextField.Root>    
       </div>
