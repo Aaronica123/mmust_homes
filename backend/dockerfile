@@ -10,8 +10,10 @@ ARG secret_key
 ENV secret_key=${secret_key}
 ARG endPoint
 ENV endPoint=${endPoint}
-ARG port
-ENV port=${port}
+ARG endPoint1
+ENV endPoint1=${endPoint1}
+ARG port1
+ENV port1=${port1}
 ARG accessKey
 ENV accessKey=${accessKey}
 ARG secretKey
