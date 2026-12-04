@@ -3,7 +3,7 @@ import * as Minio from "minio";
 import { configDotenv } from "dotenv";
 configDotenv();
 const min_client_internal=new Minio.Client({
-    port:process.env.port,
+    port:process.env.port1,
     useSSL:false,
     secretKey:process.env.secretKey,
     accessKey:process.env.accessKey,
