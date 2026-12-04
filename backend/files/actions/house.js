@@ -8,7 +8,7 @@ export default async function House(req,res){
     if(house_coordinates.lat>90||house_coordinates.lat<-90||house_coordinates.long>180||house_coordinates.long<-180){
         return res.status(409).json({message:"check coordinates"});
     }else{
-        const{house_available,house_name,house_type,services}=req.body;
+        const{house_available,house_name,house_type,services,rent}=req.body;
         const degrees={
             lat:house_coordinates.lat,
             long:house_coordinates.long
@@ -24,20 +24,24 @@ const f=Object.entries(services).forEach(([key, value]) => {
 
         console.log(se)
        
-        await client.schema("mmust_homes").from("houses").insert({
+        const{data:da,error}=await client.schema("mmust_homes").from("houses").insert({
             user_id:data.user_metadata.user_id,
             house_name:house_name,
             house_location:house_location,
             house_type:house_type,
-            house_rooms:0,
             house_coordinates:degrees,
             house_available:Number(house_available),
-            services:services
+            services:se,
+            amount:rent
             
-        }).then(()=>{
-            console.log("house created and stored");
-            return res.status(200).json({message:"House added"});
-        });
+        }).select().then((da)=>{
+            console.log(da);
+            return res.status(200).json({message:"house added"})
+        })
+        
+
+        console.log(da)
+        console.log(error)
         
     }
     }catch(error){
