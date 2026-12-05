@@ -5,13 +5,13 @@ export default async function House(req,res){
     const {data}=await Auth(req);
     try{
     const{house_coordinates,house_location}=req.body;    
-    if(house_coordinates.lat>90||house_coordinates.lat<-90||house_coordinates.long>180||house_coordinates.long<-180){
+    if(house_coordinates.lat>90||house_coordinates.lat<-90||house_coordinates.lng>180||house_coordinates.lng<-180){
         return res.status(409).json({message:"check coordinates"});
     }else{
         const{house_available,house_name,house_type,services,rent}=req.body;
         const degrees={
             lat:house_coordinates.lat,
-            long:house_coordinates.long
+            lng:house_coordinates.lng
         };
        const se = {};
 
