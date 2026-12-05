@@ -244,13 +244,13 @@ useEffect(() => {
         {/* Inset image area with overlays */}
         <div style={{ position: 'relative', padding: '8px 8px 0 8px', boxSizing: 'border-box' }}>
           <div style={{ width: "100%", borderRadius: '12px', overflow: 'hidden' }}>
-            <img
+            {/* <img
               src={im1}
               alt=""
               style={{ display: 'block', objectFit: 'cover', width: '100%', height: '130px' }}
-            />
+            /> */}
 
-            {/* {images.map((d,index)=>(
+             {images.map((d,index)=>(
               index==d_index?
               d.map((vd,ind)=>(
                 ind==0?
@@ -263,18 +263,18 @@ useEffect(() => {
               ))
               :""
               
-            ))} */}
+            ))} 
           </div>
 
           {/* For Sale tag */}
-          <div style={{
+          {/* <div style={{
             position: 'absolute', top: '16px', left: '16px',
             display: 'flex', alignItems: 'center', gap: '5px',
             background: '#2B3437', padding: '4px 10px', borderRadius: '9999px',
           }}>
             <Tag size={14} color="#FFFFFF" />
             <Text size="2" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>For Sale</Text>
-          </div>
+          </div> */}
 
           {/* Favourite */}
           <button
@@ -296,7 +296,7 @@ useEffect(() => {
             background: 'rgba(43,52,55,0.85)', padding: '3px 10px', borderRadius: '9999px',
           }}>
             <Camera size={14} color="#FFFFFF" />
-            <Text size="1" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}>1 / 5</Text>
+            {/* <Text size="1" style={{ fontFamily: 'Plus Jakarta Sans', color: '#FFFFFF' }}></Text> */}
           </div>
         </div>
 
@@ -304,7 +304,7 @@ useEffect(() => {
         <div style={{ width: '100%', minWidth: 0, padding: '10px 12px 12px', boxSizing: 'border-box', height: "100%" }}>
           <div style={{ width: '100%', display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'flex-start' }}>
             <div style={{ gap: '3px', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-              {/* {val.map((v,ind)=>(
+              {val.map((v,ind)=>(
                 ind==2?
                 <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
               {v} Houses
@@ -323,15 +323,15 @@ useEffect(() => {
                 </div>
               </Text>
               :""
-              ))} */}
+              ))}
 
-              <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
+              {/* <Text size="5" weight="bold" style={{ fontFamily: 'Plus Jakarta Sans', color: '#2B3437', letterSpacing: "0.2px" }}>
                 Jumeirah Housing
               </Text>
               <Text size="2" weight="light" style={{ fontFamily: 'Plus Jakarta Sans', color: '#434749', display: 'flex', gap: '5px', alignItems: 'center', letterSpacing: "0.5px" }}>
                 <MapPin size={"16px"}></MapPin>
                 Kakamega, Lurambi
-              </Text>
+              </Text> */}
             </div>
             <Badge color="green" radius="full" style={{ flexShrink: 0 }}>
               <div className="glow-circle" style={{ "--glow-color": "#0ece37", background: "#0ece37" }}>
@@ -343,10 +343,13 @@ useEffect(() => {
 
           {/* Divider */}
           <div style={{ height: '1px', background: '#EDE6DE', margin: '10px 0 8px' }} />
-
-          <Text size="5" weight="bold" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>
-            Ksh 5000
-          </Text>
+          {val.map((v,ind)=>(
+                ind==5?
+                <Text size="5" weight="bold" style={{ color: '#2B3437', fontFamily: 'Plus Jakarta Sans' }}>
+            Ksh {v}
+          </Text>:""
+              ))}
+          
 
           {/* Amenities */}
           <div style={{
