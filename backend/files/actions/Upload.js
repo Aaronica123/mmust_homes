@@ -1,6 +1,8 @@
 import min_client from "../minio.js";
 import Auth from "../auth/auth.js";
 import fs from "fs";
+import min_client_external from "../minio.js";
+import min_client_internal from "../min1.js";
 export default async function UploadImage(req,res){
     try{
     const files=req.files;
@@ -19,9 +21,9 @@ export default async function UploadImage(req,res){
     }
     const {data}=await Auth(req);
     console.log(data);
-    const result=await min_client.bucketExists("mmustimages");
+    const result=await min_client_internal.bucketExists("mmustimages");
         if(!result){
-            await min_client.makeBucket("mmustimages").then(()=>console.log("Bucket has been created"));
+            await min_client_internal.makeBucket("mmustimages").then(()=>console.log("Bucket has been created"));
         }else{
             console.log("bucket already exists");
         }
@@ -33,7 +35,7 @@ export default async function UploadImage(req,res){
         const pin = Math.floor(100000 + Math.random() * 900000).toString();
         const pass=`${data.user_metadata.user_id}/${date}/${pin}`
         console.log(pass)
-        const path = await min_client.presignedPutObject('mmustimages', pass, 3600)
+        const path = await min_client_external.presignedPutObject('mmustimages', pass, 3600)
         arr[pass]=pass;
         url.push(path);
     }
