@@ -15,7 +15,7 @@ export default function Register(){
     const [services,setservices]=useState({wifi:false,security:false,discount:false,accessibility:false});
     const[item,setitem]=useState({name:"",type:"",available:"",rent:0})
     const[location,setlocation]=useState({city:"",town:""})
-    const[coordinates,setcoordinates]=useState({lat:"",long:""})
+    const[coordinates,setcoordinates]=useState({lat:"",lng:""})
     const[track,settrack]=useState({current:1,back:false,next:true})
     const Kakamega=["Sichirai","Lurambi","Koromatangi","Jua Kali"]
     const Nairobi=["Ruaraka","Juja","Westlands"]
@@ -57,11 +57,12 @@ export default function Register(){
     const nav=()=>{
         const options = {
   enableHighAccuracy: true, // Try for GPS-level accuracy
-  timeout: 5000,            // Wait max 5 seconds
+  timeout: 10000,            // Wait max 5 seconds
   maximumAge: 0             // Do not use a cached position
 };
 
-navigator.geolocation.getCurrentPosition((val)=>{setcoordinates({lat:val.coords.latitude,long:val.coords.longitude});alert("Location captured")}, (error)=>{
+navigator.geolocation.getCurrentPosition((val)=>{setcoordinates({lat:val.coords.latitude,lng:val.coords.longitude});
+alert("Location captured")}, (error)=>{
     console.log(error);
     alert("Sorry could not fetch your current location")
 }, options);
@@ -190,7 +191,7 @@ const create=async()=>{
             setitem({name:"",type:"",available:"",rent:0})
             setservices({accessibility:false,wifi:false,security:false,discount:false})
             setlocation({city:"",town:""})
-            setcoordinates({lat:"",long:""})
+            setcoordinates({lat:"",lng:""})
         }else{
             console.log(da)
             alert("an error occured")
