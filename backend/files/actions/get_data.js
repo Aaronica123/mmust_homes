@@ -1,6 +1,7 @@
 import client from "../supabase.js";
 import { connectToMongoDB, disconnectFromMongoDB } from "../mongo.js"
-import min_client from "../minio.js";
+import min_client_external from "../minio.js";
+
 export default async function Get_all(req,res){
     const {data,error}=await client.schema("mmust_homes").from("houses").select("*").limit(10).order("created",{ascending:true})
     const keys=[]
@@ -16,7 +17,7 @@ export default async function Get_all(req,res){
         const p=(Object.values(v[2]))
         const fre=[]
         for(var t=0;t<p.length;t++){
-            const res=await min_client.presignedGetObject('mmustimages',p[t],3600)
+            const res=await min_client_external.presignedGetObject('mmustimages',p[t],3600)
             console.log(res)
             fre.push(res)
         }
