@@ -2,6 +2,6 @@
 
 public interface IInterf
 {
-    Task<string> CreateNotify();
-    Task<Gobj> Make(string Title,string Describe);
+    Task<string> GetAlert();
+    Task<Gobj> Make(string Title,string Describe,string Category);
 }
