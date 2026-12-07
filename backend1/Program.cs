@@ -44,6 +44,7 @@ builder.Services.AddSingleton(_ =>
 });
 builder.Services.AddScoped<IInterf,GetH>();
 builder.Services.AddScoped<IFetchcount, Fetchcount>();
+builder.Services.AddScoped<ICreateUser,CreateUser>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
