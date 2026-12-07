@@ -17,9 +17,9 @@ namespace MyApp.Namespace
         }
 
         [HttpGet("get")]
-        public async Task <IActionResult> CreateN()
+        public async Task <IActionResult> GetAlert()
         {
-            var d=await vint.CreateNotify();
+            var d=await vint.GetAlert();
         
             return Ok(d);
         }
@@ -27,7 +27,7 @@ namespace MyApp.Namespace
         public async Task<IActionResult> Mk([FromBody] Gobj incoming)
         
         {
-            var f=await vint.Make(incoming.Title,incoming.Describe);
+            var f=await vint.Make(incoming.Title,incoming.Describe,incoming.Category);
             return Ok(f);
         }
     }
