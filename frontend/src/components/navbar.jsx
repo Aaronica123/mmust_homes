@@ -126,15 +126,26 @@ export default function NavBar({children}){
                     Notifications
                 </Text>
             </button>
+            <button 
+             style={{display:"flex",flexDirection:"row",width:"100%",background:Active("/get_notification")?"#2B3437":"#EAE4DA",border:Active("/get_notification")?"none":"solid 1px #2B3437",
+                borderRadius:"5px",padding:"5px",gap:'10px',justifyContent:"left",alignItems:'center'}}
+            onClick={()=>{navigate('/get_notification');setnav(false);}}>
+                
+                <Bell size={"20px"} color={Active("/get_notification")?"#EAE4DA":"#2B3437"}></Bell>
+                <Text size={"4"} weight={"medium"} style={{fontFamily:"Plus Jakarta Sans",color:Active("/get_notification")?"#EAE4DA":"#2B3437",letterSpacing:"1px"}}>
+                   Get Notifications
+                </Text>
+            </button>
         </div>
         <div style={{display:"flex",width:"100%",height:"fit-content",position:"sticky",
         justifyContent:"center",alignItems:"center",padding:"5px"}}>
-        <button style={{display:"flex",flexDirection:"row",width:"100%",background:'#79270F',padding:"5px",gap:'5px',justifyContent:"left",alignItems:'center'}}>
+        <button style={{display:"flex",flexDirection:"row",width:"100%",background:'#79270F',borderRadius:"5px",
+            padding:"5px",gap:'5px',justifyContent:"left",alignItems:'center'}}>
 
             <LogOut color="#FFFFFF"></LogOut>
-            <Text size={"6"} weight={"medium"} style={{fontFamily:"Plus Jakarta Sans",color:"#FFFFFF"}}>
-                   Jamii Keja
-                </Text>
+            <Text size={"4"} weight={"medium"} style={{fontFamily:"Plus Jakarta Sans",color:"#FFFFFF",letterSpacing:"1px"}}>
+                   Sign out
+            </Text>
 
         </button>        
         </div>
