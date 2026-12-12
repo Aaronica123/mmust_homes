@@ -75,7 +75,9 @@ export default function Create_Notification(){
                           Create your notification and convery your message now
                         </Text>
                 <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",marginTop:"10px"}}>
-                    
+                    <Text size={"4"} weight={"regular"} style={{fontFamily:"Plus Jakarta Sans",color:"#2B3437"}}>
+                      Form Tracker
+            </Text> 
                     <div style={{width:tr==0?"0%":tr<=25?"25%":tr<=50?"50%":tr<=75?"75%":"100%",justifyContent:'right',alignItems:"flex-end",display:'flex'}}>
                       <Text style={{marginRight:tr<=75?"-20px":"-10px"}}>{`${tr}%`}</Text>
                     </div>
