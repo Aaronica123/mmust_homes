@@ -1,11 +1,12 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import im1 from "./im1.png"
 import { Progress, Radio, Select, Text, TextArea, TextField } from "@radix-ui/themes"
 import { RadioGroup } from "radix-ui"
 import { Edit, File, FileEdit } from "lucide-react"
+import axc from "../axios/ax"
 export default function Create_Notification(){
   const[data,setdata]=useState({title:"",describe:"",category:"",house:""})
-  const [tr,settr]=useState(0);
+  // const [tr,settr]=useState(0);
  
   const datachange=(e)=>{
     const{name,value}=e.target;
@@ -15,38 +16,30 @@ export default function Create_Notification(){
       ...data,
       [name]:value
     }))
-    tra();
 
   }
-  const tra=()=>{
-    const p=Object.values(data);
-    var count=0;
-    console.log("values")
-    console.log(p);
-    for(var y=0;y<p.length;y++){
-      if(p[y].length>0){
-        count+=1;
-      }
-    }
-    console.log(count)
-    if(count==1){
-       settr(25);
-    }else if(count==2){
-      settr(50)
-    }else if(count==3){
-      settr(75)
-    }else if(count==4){
-      settr(100)
+  
+  const tr = useMemo(() => {
+  const count = Object.values(data).filter((v) => v && v.length > 0).length;
+  return count === 1 ? 25 : count === 2 ? 50 : count === 3 ? 75 : count === 4 ? 100 : 0;
+}, [data]);
+  
+  const check=async(e)=>{
+     e.preventDefault();
+   const feedback=await axc.post("/touch/create",{
+    Title:data.title,
+    Describe:data.describe,
+    Category:data.category,
+    House:data.house
+   })
+    if(feedback.status==200||feedback.status==201){
+      alert("Notification created");return
     }else{
-      settr(0)
+      console.log(feedback)
     }
-   
-
-  }
-  const check=()=>{
-   
     console.log(data)
   }
+ 
 
     return(<>
     
@@ -92,7 +85,7 @@ export default function Create_Notification(){
                    
                 </div>
                 
-                  <form action={check} style={{display:"flex",flexDirection:'column',width:"100%", padding:"15px",height:"100%"}}>
+                  <form onSubmit={check} style={{display:"flex",flexDirection:'column',width:"100%", padding:"15px",height:"100%"}}>
                      <Text size={"5"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
            Notification Form
             </Text>
@@ -146,10 +139,10 @@ export default function Create_Notification(){
                     </div>
                     </div>
              <div style={{width:"100%",display:"flex",flexDirection:"column",gap:'3px'}}>
-                    <Text size={"3"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
+            <Text size={"3"} weight={"light"} style={{fontFamily:"Plus Jakarta Sans",color:"#434749"}}>
             Choose Notification Type
             </Text>        
-            <select name="house" onChange={datachange} style={{border:"solid 1px #D8D0C5",borderRadius:"5px",background:"#EAE4DA"}} >
+            <select name="house" required onChange={datachange} style={{border:"solid 1px #D8D0C5",borderRadius:"5px",background:"#EAE4DA"}} >
             <option value={""}>Choose city</option>
             <option value={"Nairobi"}>Nairobi</option>
             <option value={"Mombasa"}>Mombasa</option>
