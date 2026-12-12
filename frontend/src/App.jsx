@@ -18,6 +18,7 @@ import Map from "./rooms/map";
 import im1 from "./forms/images/im1.png"
 import im2 from "./forms/images/im2.png"
 import Create_Notification from "./rooms/notification";
+import Fetch_notification from "./rooms/get_notifications";
 function App() {
 
 
@@ -32,6 +33,7 @@ function App() {
           <Fetch_Rooms/>
           </NavBar>
           }/>
+          <Route element={<NavBar><Fetch_notification/></NavBar>} path="/get_notification"/>
         <Route element={
           <NavBar>
           <Create_Notification/>
