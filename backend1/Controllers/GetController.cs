@@ -27,7 +27,7 @@ namespace MyApp.Namespace
         public async Task<IActionResult> Mk([FromBody] Gobj incoming)
         
         {
-            var f=await vint.Make(incoming.Title,incoming.Describe,incoming.Category);
+            var f=await vint.Make(incoming.Title,incoming.Describe,incoming.Category,incoming.House);
             return Ok(f);
         }
     }
