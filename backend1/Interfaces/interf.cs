@@ -3,5 +3,5 @@
 public interface IInterf
 {
     Task<string> GetAlert();
-    Task<Gobj> Make(string Title,string Describe,string Category);
+    Task<Gobj> Make(string Title,string Describe,string Category,string House);
 }

@@ -25,7 +25,7 @@ public class GetH:IInterf
 
 
     }
-    public async Task<Gobj> Make( string Title,string Describe,string Category)
+    public async Task<Gobj> Make( string Title,string Describe,string Category,string House)
     {
         var d=client.GetDatabase("mmust_homes").GetCollection<Gobj>("notifications");
         var doc=new Gobj
@@ -33,7 +33,8 @@ public class GetH:IInterf
            Title=Title,
            Describe=Describe,
            Category=Category,
-           Created=DateTime.Now.ToLocalTime()
+           Created=DateTime.Now.ToLocalTime(),
+           House=House
         };
         d.InsertOne(doc);
         return doc;

@@ -49,7 +49,7 @@ export default function NavBar({children}){
         <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column"}}>
             <button style={{width:"100%",height:"fit-content"}} onClick={()=>{navigate('/fetch_rooms');setnav(false);}}>Dashboard</button>
             <button style={{width:"100%",height:"fit-content"}} onClick={()=>{navigate('/reg');setnav(false);}}>Register House</button>
-            
+            <button style={{width:"100%",height:"fit-content"}} onClick={()=>{navigate('/create_notify');setnav(false);}}>Create Notification</button>
         </div>
         <div style={{display:"flex",width:"100%",height:"fit-content",position:"sticky",
         justifyContent:"center",alignItems:"center"}}>
@@ -64,7 +64,7 @@ export default function NavBar({children}){
                 ><House onClick={handle_nav} size={"30"} color="#ffffff"></House>    
                 </div>
                 <Text size={"6"} weight={"medium"} style={{fontFamily:"Plus Jakarta Sans",color:"#2B3437"}}>
-                    Mmust Homes
+                   Jamii Keja
                 </Text>
                 </div>
                 <div style={{width:"fit-content",height:"100%",display:"flex",alignItems:"center"}}>

@@ -68,7 +68,7 @@ console.log(listings[0].image)
                 ><House size={"30"} color="#ffffff"></House>    
                 </div>
                 <Text size={"6"} weight={"medium"} style={{fontFamily:"Plus Jakarta Sans",color:"#2B3437"}}>
-                    Mmust Homes
+                    Jamii Keja
                 </Text>
                 </div>
                 <div style={{width:"fit-content",height:"100%",display:"flex",alignItems:"center"}}>
